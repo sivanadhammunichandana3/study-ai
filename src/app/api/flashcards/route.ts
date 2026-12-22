@@ -13,6 +13,8 @@ function parsePositiveId(value: unknown): number | null {
   return Number.isInteger(num) && num > 0 ? num : null;
 }
 
+export const maxDuration = 60;
+
 /**
  * GET /api/flashcards
  * Lists saved flashcards, optionally filtered by ?noteId=<id>.
@@ -22,7 +24,7 @@ export async function GET(request: NextRequest) {
   const noteIdParam = request.nextUrl.searchParams.get("noteId");
 
   if (noteIdParam === null) {
-    const flashcards = listAllFlashcards();
+    const flashcards = await listAllFlashcards();
     return NextResponse.json({ flashcards });
   }
 
@@ -31,12 +33,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Invalid noteId." }, { status: 400 });
   }
 
-  const note = getNoteById(noteId);
+  const note = await getNoteById(noteId);
   if (!note) {
     return NextResponse.json({ error: "Note not found." }, { status: 404 });
   }
 
-  const flashcards = listFlashcardsByNote(noteId);
+  const flashcards = await listFlashcardsByNote(noteId);
   return NextResponse.json({ flashcards });
 }
 
@@ -59,7 +61,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const note = getNoteById(noteId);
+    const note = await getNoteById(noteId);
     if (!note) {
       return NextResponse.json(
         { error: "Selected note was not found." },
@@ -76,7 +78,7 @@ export async function POST(request: NextRequest) {
       count: requestedCount,
     });
 
-    const flashcards = replaceFlashcardsForNote(noteId, generated);
+    const flashcards = await replaceFlashcardsForNote(noteId, generated);
     return NextResponse.json({ flashcards }, { status: 201 });
   } catch (error) {
     if (error instanceof GeminiError) {

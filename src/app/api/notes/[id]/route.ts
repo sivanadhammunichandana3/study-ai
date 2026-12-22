@@ -13,6 +13,8 @@ function parseId(rawId: string): number | null {
   return Number.isInteger(id) && id > 0 ? id : null;
 }
 
+export const maxDuration = 60;
+
 /**
  * GET /api/notes/[id]
  * Returns a single saved note by ID.
@@ -29,7 +31,7 @@ export async function GET(
     return NextResponse.json({ error: "Invalid note ID." }, { status: 400 });
   }
 
-  const note = getNoteById(id);
+  const note = await getNoteById(id);
   if (!note) {
     return NextResponse.json({ error: "Note not found." }, { status: 404 });
   }
@@ -53,7 +55,7 @@ export async function POST(
       return NextResponse.json({ error: "Invalid note ID." }, { status: 400 });
     }
 
-    const existing = getNoteById(id);
+    const existing = await getNoteById(id);
     if (!existing) {
       return NextResponse.json({ error: "Note not found." }, { status: 404 });
     }
@@ -64,7 +66,7 @@ export async function POST(
       fileName: existing.file_name,
     });
 
-    const updated = updateNoteSummary(id, result.summary);
+    const updated = await updateNoteSummary(id, result.summary);
     return NextResponse.json({ note: updated });
   } catch (error) {
     if (error instanceof GeminiError) {
@@ -97,11 +99,11 @@ export async function DELETE(
     return NextResponse.json({ error: "Invalid note ID." }, { status: 400 });
   }
 
-  const removed = deleteNote(id);
+  const removed = await deleteNote(id);
   if (!removed) {
     return NextResponse.json({ error: "Note not found." }, { status: 404 });
   }
 
-  const updatedSchedule = recalculateActiveStudyPlan();
+  const updatedSchedule = await recalculateActiveStudyPlan();
   return NextResponse.json({ deleted: true, schedule: updatedSchedule });
 }

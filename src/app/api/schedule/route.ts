@@ -21,7 +21,7 @@ import { handleApiError } from "@/lib/api-error";
  */
 export async function GET() {
   await connection();
-  const schedule = getLatestStudyPlan();
+  const schedule = await getLatestStudyPlan();
   return NextResponse.json({ schedule });
 }
 
@@ -60,8 +60,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const notes = listNotes();
-    const analytics = getPerformanceAnalytics();
+    const [notes, analytics] = await Promise.all([
+      listNotes(),
+      getPerformanceAnalytics(),
+    ]);
 
     let items;
     try {
@@ -80,7 +82,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: message }, { status: 400 });
     }
 
-    const schedule = saveStudyPlan({
+    const schedule = await saveStudyPlan({
       examDate,
       startDate,
       hoursPerDay,
@@ -116,7 +118,7 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    const schedule = toggleStudyPlanItem(itemId, body.completed);
+    const schedule = await toggleStudyPlanItem(itemId, body.completed);
     if (!schedule) {
       return NextResponse.json(
         { error: "Schedule item not found." },
@@ -139,6 +141,6 @@ export async function PATCH(request: NextRequest) {
  * Clears the saved study schedule from SQLite.
  */
 export async function DELETE() {
-  deleteStudyPlans();
+  await deleteStudyPlans();
   return NextResponse.json({ cleared: true });
 }

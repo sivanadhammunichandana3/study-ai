@@ -9,6 +9,6 @@ import { getPerformanceAnalytics } from "@/lib/db";
  */
 export async function GET() {
   await connection();
-  const analytics = getPerformanceAnalytics();
+  const analytics = await getPerformanceAnalytics();
   return NextResponse.json({ analytics });
 }

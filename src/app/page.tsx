@@ -12,11 +12,19 @@ import StudyWorkspace from "@/components/StudyWorkspace";
 
 async function WorkspaceWithNotes() {
   await connection();
-  const initialNotes = listNotes();
-  const initialFlashcards = listAllFlashcards();
-  const initialQuizzes = listLatestQuizzesPerNote();
-  const initialAnalytics = getPerformanceAnalytics();
-  const initialSchedule = getLatestStudyPlan();
+  const [
+    initialNotes,
+    initialFlashcards,
+    initialQuizzes,
+    initialAnalytics,
+    initialSchedule,
+  ] = await Promise.all([
+    listNotes(),
+    listAllFlashcards(),
+    listLatestQuizzesPerNote(),
+    getPerformanceAnalytics(),
+    getLatestStudyPlan(),
+  ]);
   const todayIso = getTodayIso();
 
   return (

@@ -11,13 +11,15 @@ import { extractTextFromPdf, MAX_PDF_BYTES } from "@/lib/pdf";
 const MIN_TEXT_CHARS = 15;
 const MAX_TEXT_CHARS = 100_000;
 
+export const maxDuration = 60;
+
 /**
  * GET /api/notes
  * Returns all saved study notes and their summaries, newest first.
  */
 export async function GET() {
   await connection();
-  const notes = listNotes();
+  const notes = await listNotes();
   return NextResponse.json({ notes });
 }
 
@@ -101,7 +103,7 @@ export async function POST(request: NextRequest) {
         result.extractedNotes ||
         `[Uploaded PDF: ${pdfFile.name} (${extracted.pageCount} pages)]`;
 
-      const note = createNote({
+      const note = await createNote({
         title: customTitle || result.title,
         source_type: "pdf",
         file_name: pdfFile.name,
@@ -109,7 +111,7 @@ export async function POST(request: NextRequest) {
         summary: result.summary,
       });
 
-      const updatedSchedule = recalculateActiveStudyPlan();
+      const updatedSchedule = await recalculateActiveStudyPlan();
       return NextResponse.json(
         { note, schedule: updatedSchedule },
         { status: 201 }
@@ -139,7 +141,7 @@ export async function POST(request: NextRequest) {
       content: pastedText,
     });
 
-    const note = createNote({
+    const note = await createNote({
       title: customTitle || result.title,
       source_type: "text",
       file_name: null,
@@ -147,7 +149,7 @@ export async function POST(request: NextRequest) {
       summary: result.summary,
     });
 
-    const updatedSchedule = recalculateActiveStudyPlan();
+    const updatedSchedule = await recalculateActiveStudyPlan();
     return NextResponse.json(
       { note, schedule: updatedSchedule },
       { status: 201 }

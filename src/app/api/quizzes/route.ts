@@ -14,6 +14,8 @@ function parsePositiveId(value: unknown): number | null {
   return Number.isInteger(num) && num > 0 ? num : null;
 }
 
+export const maxDuration = 60;
+
 /**
  * GET /api/quizzes
  * Returns the latest saved quiz for ?noteId=<id>, or the latest quiz per note.
@@ -23,7 +25,7 @@ export async function GET(request: NextRequest) {
   const noteIdParam = request.nextUrl.searchParams.get("noteId");
 
   if (noteIdParam === null) {
-    const quizzes = listLatestQuizzesPerNote();
+    const quizzes = await listLatestQuizzesPerNote();
     return NextResponse.json({ quizzes });
   }
 
@@ -32,12 +34,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Invalid noteId." }, { status: 400 });
   }
 
-  const note = getNoteById(noteId);
+  const note = await getNoteById(noteId);
   if (!note) {
     return NextResponse.json({ error: "Note not found." }, { status: 404 });
   }
 
-  const quiz = getLatestQuizForNote(noteId);
+  const quiz = await getLatestQuizForNote(noteId);
   return NextResponse.json({ quiz });
 }
 
@@ -59,7 +61,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const note = getNoteById(noteId);
+    const note = await getNoteById(noteId);
     if (!note) {
       return NextResponse.json(
         { error: "Selected note was not found." },
@@ -73,7 +75,7 @@ export async function POST(request: NextRequest) {
       questionCount: 10,
     });
 
-    const quiz = createQuizWithQuestions(noteId, note.title, questions);
+    const quiz = await createQuizWithQuestions(noteId, note.title, questions);
     return NextResponse.json({ quiz }, { status: 201 });
   } catch (error) {
     return handleApiError(

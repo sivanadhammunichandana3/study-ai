@@ -29,7 +29,7 @@ export async function POST(
       return NextResponse.json({ error: "Invalid quiz ID." }, { status: 400 });
     }
 
-    const quiz = getQuizById(quizId);
+    const quiz = await getQuizById(quizId);
     if (!quiz) {
       return NextResponse.json({ error: "Quiz not found." }, { status: 404 });
     }
@@ -79,8 +79,8 @@ export async function POST(
       );
     }
 
-    const attempt = saveQuizAttempt(quizId, parsedAnswers);
-    const updatedSchedule = recalculateActiveStudyPlan();
+    const attempt = await saveQuizAttempt(quizId, parsedAnswers);
+    const updatedSchedule = await recalculateActiveStudyPlan();
     return NextResponse.json(
       { attempt, schedule: updatedSchedule },
       { status: 201 }
