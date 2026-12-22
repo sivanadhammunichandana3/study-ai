@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0B0F1A;
+  --foreground: #F1F5F9;
+  color-scheme: dark;
+}
+
+@theme {
+  /* Brand & Accent */
+  --color-accent-violet: #7C3AED;
+  --color-accent-blue: #3B82F6;
+
+  /* Light Semantic Tokens */
+  --color-light-primary: #6D28D9;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EDE9FE;
+  --color-light-on-primary-container: #4C1D95;
+  --color-light-secondary: #2563EB;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #DBEAFE;
+  --color-light-on-secondary-container: #1E3A8A;
+  --color-light-success: #059669;
+  --color-light-on-success: #1C1C1C;
+  --color-light-success-container: #D1FAE5;
+  --color-light-on-success-container: #065F46;
+  --color-light-warning: #B45309;
+  --color-light-on-warning: #FFFFFF;
+  --color-light-warning-container: #FEF3C7;
+  --color-light-on-warning-container: #92400E;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #991B1B;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #F8FAFC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFFFFF;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-on-surface: #0F172A;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #94A3B8;
+  --color-light-outline-variant: #E2E8F0;
+
+  /* Dark Semantic Tokens */
+  --color-dark-primary: #A78BFA;
+  --color-dark-on-primary: #1E1B4B;
+  --color-dark-primary-container: #2E1065;
+  --color-dark-on-primary-container: #EDE9FE;
+  --color-dark-secondary: #60A5FA;
+  --color-dark-on-secondary: #0F172A;
+  --color-dark-secondary-container: #172554;
+  --color-dark-on-secondary-container: #DBEAFE;
+  --color-dark-success: #34D399;
+  --color-dark-on-success: #022C22;
+  --color-dark-success-container: #064E3B;
+  --color-dark-on-success-container: #A7F3D0;
+  --color-dark-warning: #FBBF24;
+  --color-dark-on-warning: #451A03;
+  --color-dark-warning-container: #451A03;
+  --color-dark-on-warning-container: #FDE68A;
+  --color-dark-error: #F87171;
+  --color-dark-on-error: #450A0A;
+  --color-dark-error-container: #450A0A;
+  --color-dark-on-error-container: #FECACA;
+  --color-dark-background: #0B0F1A;
+  --color-dark-on-background: #F1F5F9;
+  --color-dark-surface: #0B0F1A;
+  --color-dark-surface-container-lowest: #070A12;
+  --color-dark-surface-container-low: #111827;
+  --color-dark-surface-container: #151C2C;
+  --color-dark-surface-container-high: #1E293B;
+  --color-dark-on-surface: #F1F5F9;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #475569;
+  --color-dark-outline-variant: #1E293B;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Type Scale */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.9px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 24px;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: -0.2px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: -0.1px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: -0.1px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.1px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 13px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Transition Curves & Durations */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-card-flip: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 150ms;
+}
+
+@theme inline {
+  /* App Defaults (reference runtime CSS variables) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Fonts (reference next/font CSS variables on <html>) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 3D Flip Flashcard utilities */
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .flashcard-inner {
+    min-height: 360px;
+  }
+}
+
+.flashcard-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
